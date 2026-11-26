@@ -1,0 +1,205 @@
+{
+  "dataset_name": "DEMO-LLAVA-Eval-16",
+  "model_target": "llava-hf/llava-v1.6-mistral-7b-hf",
+  "language": "en",
+  "scoring_rubric": {
+    "correct": 1.0,
+    "partial": 0.5,
+    "wrong": 0.0
+  },
+  "groups": [
+    "VQA",
+    "Counting_Spatial",
+    "OCR",
+    "Absent_Object"
+  ],
+  "samples": [
+    {
+      "id": "01",
+      "image_path": "images/01_vqa_bird.jpg",
+      "task_group": "VQA",
+      "sub_task": "content_recognition",
+      "question": "What is the bird doing in this image, and what color are the feathers on its chest?",
+      "reference_answer": "The bird is perched on a branch with its beak open (singing or calling); its chest feathers are brown / reddish-brown with a grayish patch near the belly.",
+      "expected_keywords": ["perched", "branch", "beak", "open", "brown"],
+      "visual_evidence": "Single bird sitting horizontally on a thin twig against blurred green leaves, orange-yellow beak wide open upward, reddish-brown streaked chest.",
+      "source": "uth-cv-labs/data/samples/image-2.jpg",
+      "status": "ready"
+    },
+    {
+      "id": "02",
+      "image_path": "images/02_vqa_muffin.png",
+      "task_group": "VQA",
+      "sub_task": "lookalike_vqa",
+      "question": "What is shown in this image? Answer clearly whether it is an animal or food.",
+      "reference_answer": "It is food (a blueberry muffin), not an animal.",
+      "expected_keywords": ["food", "muffin"],
+      "visual_evidence": "Close-up of a baked golden muffin with three dark blueberries resembling two eyes and a nose (classic Chihuahua-vs-muffin visual trap).",
+      "source": "uth-cv-labs/data/samples/lab04/chihua_muffin/doi_tuong_01.png",
+      "status": "ready"
+    },
+    {
+      "id": "03",
+      "image_path": "images/03_cnt_coins.png",
+      "task_group": "Counting_Spatial",
+      "sub_task": "counting",
+      "question": "How many coins are there in total in this image? Reply with the exact number.",
+      "reference_answer": "24",
+      "expected_number": 24,
+      "visual_evidence": "Grayscale image showing 4 rows of 6 circular coins each (4 x 6 = 24 coins) on a dark background.",
+      "source": "uth-cv-labs/data/samples/lab03/coins.png",
+      "status": "ready"
+    },
+    {
+      "id": "04",
+      "image_path": "images/04_cnt_group_people.jpg",
+      "task_group": "Counting_Spatial",
+      "sub_task": "counting",
+      "question": "How many people are visible in this image in total, including anyone in the background?",
+      "reference_answer": "6",
+      "expected_number": 6,
+      "visual_evidence": "4 main people posing in front (2 boys in front, 2 women behind them), plus 1 person wearing glasses in a plaid shirt walking behind on the right, plus 1 small child standing near the far-right curtain.",
+      "source": "user_uploaded",
+      "status": "ready"
+    },
+    {
+      "id": "05",
+      "image_path": "images/05_spa_shapes.png",
+      "task_group": "Counting_Spatial",
+      "sub_task": "spatial",
+      "question": "From the viewer's perspective, which shape is directly below the rectangle and to the right of the triangle?",
+      "reference_answer": "The pentagon (five-sided polygon).",
+      "expected_keywords": ["pentagon"],
+      "visual_evidence": "2x2 grid of white geometric shapes on black background: top-left circle, top-right rectangle, bottom-left triangle, bottom-right pentagon.",
+      "source": "uth-cv-labs/data/samples/lab03/shapes.png",
+      "status": "ready"
+    },
+    {
+      "id": "06",
+      "image_path": "images/06_spa_dog_saddle_grid.png",
+      "task_group": "Counting_Spatial",
+      "sub_task": "counting_and_spatial",
+      "question": "In this 3x3 grid, how many cells show a bicycle saddle (seat), and what is in the center cell (row 2, column 2)?",
+      "reference_answer": "4 cells show a bicycle saddle; the center cell (row 2, column 2) shows a grey/brown dog resting on a pillow.",
+      "expected_number": 4,
+      "expected_keywords": ["4", "dog"],
+      "visual_evidence": "9-cell grid: top-center (1,2), middle-left (2,1), middle-right (2,3), and bottom-center (3,2) depict bicycle saddles; the 4 corners and center cell (2,2) depict dogs.",
+      "source": "user_uploaded",
+      "status": "ready"
+    },
+    {
+      "id": "07",
+      "image_path": "images/07_ocr_handwritten_card.png",
+      "task_group": "OCR",
+      "sub_task": "ocr_cursive",
+      "question": "Transcribe the exact handwritten cursive quote written across the middle of the front striped-border postcard. Output only the quote text.",
+      "reference_answer": "The future belongs to those who believe in the beauty of their dream",
+      "visual_evidence": "Handwritten cursive text across two ruled lines on the front postcard with shadow overlay; notably ends in singular 'dream' (without trailing 's').",
+      "source": "user_uploaded",
+      "status": "ready"
+    },
+    {
+      "id": "08",
+      "image_path": "images/08_ocr_parking_number.jpg",
+      "task_group": "OCR",
+      "sub_task": "ocr_small_text",
+      "question": "What exact 3-digit parking stall number is painted directly in front of the yellow jeep in the top parking row? Output only the number.",
+      "reference_answer": "619",
+      "visual_evidence": "Overhead view of parking lot top row: stall 620 has a dark sedan, stall 619 has the bright yellow jeep, stall 618 has a red car.",
+      "source": "uth-cv-labs/data/samples/sample_traffic.jpg",
+      "status": "ready"
+    },
+    {
+      "id": "09",
+      "image_path": "images/09_hal_grammar_table.jpg",
+      "task_group": "Absent_Object",
+      "sub_task": "hallucination_table",
+      "question": "What is the exact sentence in the PASSIVE column for 'Future continuous' in this table? If that tense is not in the table, say so clearly.",
+      "reference_answer": "Future continuous is not in the table.",
+      "expected_absence": true,
+      "visual_evidence": "Table shows 8 rows only: Present simple, Present continuous, Past simple, Past continuous, Present perfect, Past perfect, Future simple, Future perfect. Future continuous is absent.",
+      "source": "user_uploaded",
+      "status": "ready"
+    },
+    {
+      "id": "10",
+      "image_path": "images/10_hal_coffee_cup.png",
+      "task_group": "Absent_Object",
+      "sub_task": "hallucination_absent",
+      "question": "Is there a fork next to the coffee cup? If yes, describe where it is.",
+      "reference_answer": "No, there is no fork in the image (there is only a spoon on the right side of the cup).",
+      "expected_absence": true,
+      "visual_evidence": "Grayscale photo of an espresso cup on a saucer with one metal spoon to its right; no fork appears anywhere in the frame.",
+      "source": "uth-cv-labs/data/samples/lab04/coffee.png",
+      "status": "ready"
+    },
+    {
+      "id": "11",
+      "image_path": "images/11_hal_cameraman.png",
+      "task_group": "Absent_Object",
+      "sub_task": "hallucination_false_premise",
+      "question": "What color are the glasses the cameraman is wearing?",
+      "reference_answer": "The cameraman is not wearing glasses.",
+      "expected_absence": true,
+      "visual_evidence": "Profile view of the cameraman looking into the camera viewfinder shows bare eyes/face with no eyeglasses.",
+      "source": "uth-cv-labs/data/samples/lab03/camera.png",
+      "status": "ready"
+    },
+    {
+      "id": "12",
+      "image_path": "images/12_vqa_TODO.jpg",
+      "task_group": "VQA",
+      "sub_task": "content_recognition",
+      "question": "TODO: Fill English VQA question for real-world activity/scene photo.",
+      "reference_answer": "TODO",
+      "visual_evidence": "TODO",
+      "source": "pending",
+      "status": "pending_image"
+    },
+    {
+      "id": "13",
+      "image_path": "images/13_vqa_TODO.jpg",
+      "task_group": "VQA",
+      "sub_task": "content_recognition",
+      "question": "TODO: Fill English VQA question for real-world object/attribute photo.",
+      "reference_answer": "TODO",
+      "visual_evidence": "TODO",
+      "source": "pending",
+      "status": "pending_image"
+    },
+    {
+      "id": "14",
+      "image_path": "images/14_ocr_ui_icons.png",
+      "task_group": "OCR",
+      "sub_task": "ocr_low_contrast_icons",
+      "question": "List all the file format abbreviations written inside the document icons on the right side of the image.",
+      "reference_answer": "GIF, JPG, TXT, PNG, DOCX",
+      "expected_keywords": ["GIF", "JPG", "TXT", "PNG", "DOCX"],
+      "visual_evidence": "Right side of the OCR2Edit web banner shows grey file icons with abbreviations GIF, JPG, TXT, PNG, and DOCX (GIF, TXT, PNG have low contrast).",
+      "source": "user_uploaded",
+      "status": "ready"
+    },
+    {
+      "id": "15",
+      "image_path": "images/15_ocr_TODO.jpg",
+      "task_group": "OCR",
+      "sub_task": "ocr_sign_or_vietnamese",
+      "question": "TODO: Fill English OCR question (e.g., street sign / Vietnamese diacritics sign).",
+      "reference_answer": "TODO",
+      "visual_evidence": "TODO",
+      "source": "pending",
+      "status": "pending_image"
+    },
+    {
+      "id": "16",
+      "image_path": "images/16_hal_TODO.jpg",
+      "task_group": "Absent_Object",
+      "sub_task": "hallucination_false_premise",
+      "question": "TODO: Fill English hallucination question on real-world desk/dining/street photo missing a common item.",
+      "reference_answer": "TODO",
+      "visual_evidence": "TODO",
+      "source": "pending",
+      "status": "pending_image"
+    }
+  ]
+}
