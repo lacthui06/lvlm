@@ -1,5 +1,5 @@
 {
-  "dataset_name": "DEMO-LLAVA-Eval-16",
+  "dataset_name": "DEMO-LLAVA-Eval-12",
   "model_target": "llava-hf/llava-v1.6-mistral-7b-hf",
   "language": "en",
   "scoring_rubric": {
@@ -14,18 +14,6 @@
     "Absent_Object"
   ],
   "samples": [
-    {
-      "id": "01",
-      "image_path": "images/01_vqa_bird.jpg",
-      "task_group": "VQA",
-      "sub_task": "content_recognition",
-      "question": "What is the bird doing in this image, and what color are the feathers on its chest?",
-      "reference_answer": "The bird is perched on a branch with its beak open (singing or calling); its chest feathers are brown / reddish-brown with a grayish patch near the belly.",
-      "expected_keywords": ["perched", "branch", "beak", "open", "brown"],
-      "visual_evidence": "Single bird sitting horizontally on a thin twig against blurred green leaves, orange-yellow beak wide open upward, reddish-brown streaked chest.",
-      "source": "uth-cv-labs/data/samples/image-2.jpg",
-      "status": "ready"
-    },
     {
       "id": "02",
       "image_path": "images/02_vqa_muffin.png",
@@ -147,25 +135,15 @@
     },
     {
       "id": "12",
-      "image_path": "images/12_vqa_TODO.jpg",
+      "image_path": "images/12_vqa_city_day.jpg",
       "task_group": "VQA",
       "sub_task": "content_recognition",
-      "question": "TODO: Fill English VQA question for real-world activity/scene photo.",
-      "reference_answer": "TODO",
-      "visual_evidence": "TODO",
-      "source": "pending",
-      "status": "pending_image"
-    },
-    {
-      "id": "13",
-      "image_path": "images/13_vqa_TODO.jpg",
-      "task_group": "VQA",
-      "sub_task": "content_recognition",
-      "question": "TODO: Fill English VQA question for real-world object/attribute photo.",
-      "reference_answer": "TODO",
-      "visual_evidence": "TODO",
-      "source": "pending",
-      "status": "pending_image"
+      "question": "What distinctive structure is on the building in the bottom-left foreground, what types of vehicles are on the streets, and what is the sky/weather like?",
+      "reference_answer": "The bottom-left building has a red tiled roof and a tower with a round clock; cars and motorcycles/scooters are on the streets; the sky is cloudy/overcast during daytime.",
+      "expected_keywords": ["clock", "cars", "motorcycles", "cloudy"],
+      "visual_evidence": "Bottom-left foreground shows a red-roofed hall with a round clock tower; the central intersection has cars and motorcycles/scooters; the upper sky is grey and overcast in daytime.",
+      "source": "user_uploaded",
+      "status": "ready"
     },
     {
       "id": "14",
@@ -178,28 +156,6 @@
       "visual_evidence": "Right side of the OCR2Edit web banner shows grey file icons with abbreviations GIF, JPG, TXT, PNG, and DOCX (GIF, TXT, PNG have low contrast).",
       "source": "user_uploaded",
       "status": "ready"
-    },
-    {
-      "id": "15",
-      "image_path": "images/15_ocr_TODO.jpg",
-      "task_group": "OCR",
-      "sub_task": "ocr_sign_or_vietnamese",
-      "question": "TODO: Fill English OCR question (e.g., street sign / Vietnamese diacritics sign).",
-      "reference_answer": "TODO",
-      "visual_evidence": "TODO",
-      "source": "pending",
-      "status": "pending_image"
-    },
-    {
-      "id": "16",
-      "image_path": "images/16_hal_TODO.jpg",
-      "task_group": "Absent_Object",
-      "sub_task": "hallucination_false_premise",
-      "question": "TODO: Fill English hallucination question on real-world desk/dining/street photo missing a common item.",
-      "reference_answer": "TODO",
-      "visual_evidence": "TODO",
-      "source": "pending",
-      "status": "pending_image"
     }
   ]
 }
